@@ -199,6 +199,10 @@ interface EventDriverSockets {
 		side effects in other code that uses the socket and assumes blocking
 		operations.
 
+		The returned handle takes ownership of the socket: releasing its last
+		reference closes the file descriptor. To keep using a descriptor that
+		is owned by other code, adopt a duplicate of it instead.
+
 		Params:
 			socket = Socket file descriptor to adopt
 
@@ -298,7 +302,7 @@ interface EventDriverSockets {
 	*/
 	void cancelRead(StreamSocketFD socket);
 
-	/** Reads data from a stream socket.
+	/** Writes data to a stream socket.
 
 		Note that only a single write operation is allowed at once. The caller
 		needs to make sure that either `on_write_finish` got called, or
@@ -343,6 +347,10 @@ interface EventDriverSockets {
 	/** Adopts an existing datagram socket.
 
 		The socket must be properly bound before this function is called.
+
+		The returned handle takes ownership of the socket: releasing its last
+		reference closes the file descriptor. To keep using a descriptor that
+		is owned by other code, adopt a duplicate of it instead.
 
 		Params:
 			socket = Socket file descriptor to adopt
