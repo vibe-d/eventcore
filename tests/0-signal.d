@@ -6,7 +6,7 @@ module test;
 
 import std.stdio : writefln;
 
-version (Linux) {
+version (linux) {
 	import eventcore.core;
 	import core.stdc.signal;
 	import core.sys.posix.signal : SIGUSR1;
