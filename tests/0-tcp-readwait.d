@@ -14,7 +14,7 @@ bool s_done;
 
 void main()
 {
-	version (Linux) {
+	version (linux) {
 
 	static ubyte[] pack1 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 

@@ -616,7 +616,7 @@ final class PosixEventDriverSockets(Loop : PosixEventLoop) : EventDriverSockets 
 				auto l = lockHandle(socket);
 				m_loop.setNotifyCallback!(EventType.write)(socket, null);
 				auto st = handleWriteError(err, *slot);
-				slot.writeCallback(socket, st, slot.bytesRead);
+				slot.writeCallback(socket, st, slot.bytesWritten);
 				return;
 			}
 		}
